@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bora Yılmaz</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ── THEMES ── */
+      [data-theme="day"] {
+        --bg: #ffffff;
+        --offbg: #f7f7f7;
+        --border: #e0e0e0;
+        --text: #1a1a1a;
+        --muted: #666666;
+        --red: #d0000a;
+        --green: #00aa00;
+        --light-red: #fff0f0;
+        --nav-bg: #ffffff;
+        --footer-bg: #1a1a1a;
+        --footer-fg: #ffffff;
+        --footer-muted: #aaaaaa;
+        --timeline-line: #e0e0e0;
+        --dot-bg: #ffffff;
+      }
+
+      [data-theme="night"] {
+        --bg: #2c2c2c;
+        --offbg: #363636;
+        --border: #444444;
+        --text: #f0f0f0;
+        --muted: #aaaaaa;
+        --red: #e8242f;
+        --green: #00aa00;
+        --light-red: #3d1a1a;
+        --nav-bg: #242424;
+        --footer-bg: #1a1a1a;
+        --footer-fg: #f0f0f0;
+        --footer-muted: #888888;
+        --timeline-line: #444444;
+        --dot-bg: #2c2c2c;
+      }
+
+      /* ── BASE ── */
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Helvetica Neue,
+          Helvetica,
+          Arial,
+          sans-serif;
+        font-size: 0.93rem;
+        line-height: 1.6;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--nav-bg);
+        border-bottom: 2px solid var(--red);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 2.5rem;
+        transition: background 0.3s;
+      }
+
+      .nav-logo {
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--text);
+      }
+      .nav-logo span {
+        color: var(--red);
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        transition: color 0.15s;
+      }
+      .nav-links a:hover {
+        color: var(--red);
+      }
+
+      /* ── THEME TOGGLE ── */
+      .theme-toggle {
+        background: var(--offbg);
+        border: 1.5px solid var(--border);
+        border-radius: 20px;
+        padding: 0.3rem 0.7rem;
+        cursor: pointer;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .theme-toggle:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .theme-toggle .icon {
+        font-size: 0.9rem;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 3rem 2.5rem 2.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.2rem, 5vw, 3.2rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        line-height: 1.05;
+        margin-bottom: 0.3rem;
+      }
+      .hero h1 span {
+        color: var(--red);
+      }
+
+      .hero-role {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 1.1rem;
+      }
+
+      .hero-bio {
+        font-size: 0.97rem;
+        color: var(--muted);
+        max-width: 500px;
+        padding-left: 1rem;
+        border-left: 3px solid var(--red);
+      }
+
+      /* ── SECTIONS ── */
+      .section {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 2.2rem 2.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--red);
+        margin-bottom: 0.2rem;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 1.1rem;
+      }
+
+      /* ── INFO GRID ── */
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .info-card {
+        background: var(--offbg);
+        padding: 0.9rem 1.1rem;
+        transition: background 0.3s;
+      }
+
+      .info-key {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.15rem;
+      }
+
+      .info-val {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      /* ── TIMELINE ── */
+      .timeline {
+        position: relative;
+        padding-left: 1.8rem;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: var(--timeline-line);
+      }
+
+      .tl-item {
+        position: relative;
+        margin-bottom: 1.5rem;
+      }
+      .tl-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .tl-dot {
+        position: absolute;
+        left: -1.8rem;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--dot-bg);
+        border: 2.5px solid var(--red);
+        transition: background 0.3s;
+      }
+
+      .tl-dot.filled {
+        background: var(--red);
+      }
+
+      .tl-meta {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--red);
+        margin-bottom: 0.1rem;
+      }
+
+      .tl-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .tl-sub {
+        font-size: 0.83rem;
+        color: var(--muted);
+      }
+
+      .tl-desc {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 0.2rem;
+      }
+
+      /* ── PROJECTS ── */
+      .project-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .project-card {
+        background: var(--offbg);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--red);
+        border-radius: 4px;
+        padding: 0.9rem 1.2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        transition: background 0.15s;
+      }
+      .project-card:hover {
+        background: var(--light-red);
+      }
+
+      .project-name {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.15rem;
+      }
+
+      .project-desc {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .project-link {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--red);
+        border: 1.5px solid var(--red);
+        border-radius: 3px;
+        padding: 0.3rem 0.75rem;
+        white-space: nowrap;
+        transition: all 0.15s;
+      }
+      .project-link:hover {
+        background: var(--red);
+        color: #fff;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--footer-bg);
+        padding: 1.4rem 2.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2.5rem;
+        align-items: center;
+        justify-content: space-between;
+        transition: background 0.3s;
+      }
+
+      .footer-name {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--footer-fg);
+      }
+      .footer-name span {
+        color: var(--red);
+      }
+
+      .footer-contacts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.6rem;
+      }
+
+      .footer-contacts a {
+        font-size: 0.8rem;
+        color: var(--footer-muted);
+        transition: color 0.15s;
+      }
+      .footer-contacts a:hover {
+        color: var(--footer-fg);
+      }
+
+      @media (max-width: 600px) {
+        nav,
+        .hero,
+        .section,
+        footer {
+          padding-left: 1.2rem;
+          padding-right: 1.2rem;
+        }
+        .nav-links {
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <span class="nav-logo">Bora <span>Yılmaz</span></span>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#projects">Projects</a></li>
+        </ul>
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+          <span class="icon">🌙</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1>Bora <span>Yılmaz</span></h1>
+      <p class="hero-role">Software Developer · Ankara, Turkey</p>
+      <p class="hero-bio">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Building things
+        on the web and thinking about how software shapes the world.
+      </p>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <p class="section-label">Who I am</p>
+      <h2 class="section-title">About</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-key">Location</div>
+          <div class="info-val">Ankara, Turkey</div>
+        </div>
+        <div class="info-card">
+          <div class="info-key">Occupation</div>
+          <div class="info-val">Lorem Ipsum Role</div>
+        </div>
+        <div class="info-card">
+          <div class="info-key">Education</div>
+          <div class="info-val">Lorem Ipsum University</div>
+        </div>
+        <div class="info-card">
+          <div class="info-key">Languages</div>
+          <div class="info-val">Turkish, English</div>
+        </div>
+        <div class="info-card">
+          <div class="info-key">Currently</div>
+          <div class="info-val">Lorem ipsum working on</div>
+        </div>
+        <div class="info-card">
+          <div class="info-key">Fun Fact</div>
+          <div class="info-val">Lorem ipsum quirky thing</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section" id="timeline">
+      <p class="section-label">My journey</p>
+      <h2 class="section-title">Education & Experience</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot filled"></div>
+          <div class="tl-meta">2024 — Present</div>
+          <div class="tl-title">Lorem Ipsum Job Title</div>
+          <div class="tl-sub">Lorem Ipsum Company · Ankara, Turkey</div>
+          <div class="tl-desc">
+            Short description of what you do here. Lorem ipsum dolor sit amet,
+            consectetur adipiscing elit.
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-meta">2022 — 2024</div>
+          <div class="tl-title">Lorem Ipsum Previous Role</div>
+          <div class="tl-sub">Lorem Ipsum Company · Istanbul, Turkey</div>
+          <div class="tl-desc">
+            Short description of what you did here. Lorem ipsum dolor sit amet,
+            consectetur adipiscing.
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-meta">2020 — 2022</div>
+          <div class="tl-title">MSc Lorem Ipsum</div>
+          <div class="tl-sub">Lorem Ipsum University · Ankara, Turkey</div>
+          <div class="tl-desc">
+            Thesis on lorem ipsum dolor. GPA: 3.8 / 4.0.
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-meta">2016 — 2020</div>
+          <div class="tl-title">BSc Lorem Ipsum</div>
+          <div class="tl-sub">Lorem Ipsum University · Ankara, Turkey</div>
+          <div class="tl-desc">
+            Graduated with honors. Lorem ipsum coursework and activities.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <p class="section-label">What I've built</p>
+      <h2 class="section-title">Projects</h2>
+      <div class="project-list">
+        <div class="project-card">
+          <div>
+            <div class="project-name">project-alpha</div>
+            <div class="project-desc">
+              A web app that does something interesting with data. Built with
+              React and Node.js.
+            </div>
+          </div>
+          <a
+            class="project-link"
+            href="https://github.com/borayilmaz/project-alpha"
+            target="_blank"
+            >GitHub ↗</a
+          >
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-name">cli-toolkit</div>
+            <div class="project-desc">
+              A set of command-line tools to automate repetitive development
+              tasks.
+            </div>
+          </div>
+          <a
+            class="project-link"
+            href="https://github.com/borayilmaz/cli-toolkit"
+            target="_blank"
+            >GitHub ↗</a
+          >
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-name">data-viz-experiments</div>
+            <div class="project-desc">
+              Explorations in data visualization using D3.js and Python
+              notebooks.
+            </div>
+          </div>
+          <a
+            class="project-link"
+            href="https://github.com/borayilmaz/data-viz-experiments"
+            target="_blank"
+            >GitHub ↗</a
+          >
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-name">open-notes</div>
+            <div class="project-desc">
+              A minimal markdown-based note-taking app with offline support.
+            </div>
+          </div>
+          <a
+            class="project-link"
+            href="https://github.com/borayilmaz/open-notes"
+            target="_blank"
+            >GitHub ↗</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="footer-name">Bora <span>Yılmaz</span></span>
+      <div class="footer-contacts">
+        <a href="mailto:bora@example.com">✉ bora@example.com</a>
+        <a href="https://github.com/borayilmaz" target="_blank"
+          >github.com/borayilmaz0</a
+        >
+        <a href="https://linkedin.com/in/borayilmaz" target="_blank"
+          >linkedin.com/in/borayilmaz</a
+        >
+      </div>
+    </footer>
+
+    <script>
+      function toggleTheme() {
+        const html = document.documentElement;
+        const btn = document.getElementById("themeBtn");
+        const isDay = html.getAttribute("data-theme") === "day";
+        html.setAttribute("data-theme", isDay ? "night" : "day");
+        btn.innerHTML = isDay
+          ? '<span class="icon">☀️</span>'
+          : '<span class="icon">🌙</span>';
+      }
+
+      // Set initial theme based on current hour
+      function setInitialTheme() {
+        const hour = new Date().getHours(); // 0–23
+        const isNight = hour >= 18 || hour < 6;
+        const btn = document.getElementById("themeBtn");
+        if (isNight) {
+          document.documentElement.setAttribute("data-theme", "night");
+          btn.innerHTML = '<span class="icon">☀️</span>';
+        }
+      }
+
+      setInitialTheme();
+    </script>
+  </body>
+</html>
